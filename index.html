@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love in Full Bloom — Floral Studio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+:root{--wine:#64142d;--rose:#b82e50;--pink:#f7dce1;--cream:#fff8f1;--ink:#30151e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{overflow-x:hidden;margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
+nav{height:78px;padding:0 7vw;display:flex;align-items:center;justify-content:space-between;background:#fffaf6;position:sticky;top:0;z-index:10;border-bottom:1px solid #ead8d5}
+.logo{font:600 23px 'Playfair Display',serif;letter-spacing:.04em;color:var(--wine)}.logo span{color:var(--rose)}
+.links{display:flex;gap:32px}.links a{font-size:12px;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;color:#56313a}
+.navbtn,.btn{border:0;background:var(--wine);color:white;padding:14px 23px;border-radius:2px;text-decoration:none;font-size:11px;letter-spacing:.16em;text-transform:uppercase;display:inline-block;transition:.25s}
+.navbtn:hover,.btn:hover{background:var(--rose);transform:translateY(-2px)}
+.hero{min-height:690px;display:grid;grid-template-columns: .9fr 1.1fr;align-items:center;padding:65px 8vw 75px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 78% 42%,#f5c5ce 0,#f8e3e0 33%,#fff8f1 72%)}
+.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--rose);font-weight:700}
+h1{font:500 clamp(52px,6vw,86px)/.98 'Playfair Display',serif;letter-spacing:-.045em;color:var(--wine);margin:24px 0}
+h1 em{font-weight:500;color:var(--rose)}.intro{max-width:390px;color:#785c60;line-height:1.8;font-size:14px;margin-bottom:32px}
+.hero-art{height:540px;position:relative;display:flex;align-items:center;justify-content:center}
+.glow{position:absolute;width:430px;height:430px;border-radius:50%;background:linear-gradient(135deg,#f8b7c3,#f8e8dc);filter:blur(1px);opacity:.85}
+.bouquet{position:relative;width:min(100%,540px);z-index:1;filter:drop-shadow(0 30px 25px #8c405133);animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-13px) rotate(1deg)}}
+.petal{position:absolute;color:#b72c50;font-size:24px;opacity:.5;animation:drift 8s linear infinite}.p1{top:12%;left:18%}.p2{top:24%;right:9%;animation-delay:2s}.p3{bottom:13%;left:12%;animation-delay:4s}.p4{bottom:22%;right:13%;animation-delay:1s}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-35px) rotate(35deg)}}
+.note{position:absolute;right:1%;bottom:8%;background:#fffaf6;padding:16px 22px;box-shadow:0 12px 35px #65263a18;font:italic 17px 'Playfair Display',serif;color:var(--wine);z-index:2}
+.section{padding:100px 8vw}.center{text-align:center}.section h2{font:500 clamp(38px,4vw,58px)/1.1 'Playfair Display',serif;color:var(--wine);margin:14px 0 18px}.sub{max-width:540px;margin:0 auto;color:#866c6d;font-size:14px;line-height:1.8}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+.card{background:#fff;overflow:hidden}.card-art{height:270px;display:grid;place-items:center;font-size:100px;background:linear-gradient(145deg,#f8d8dd,#fff0e9);transition:.4s}.card:nth-child(2) .card-art{background:linear-gradient(145deg,#f6e4bc,#f9d5d9)}.card:nth-child(3) .card-art{background:linear-gradient(145deg,#ead8e9,#f9e4dc)}
+.card:hover .card-art{transform:scale(1.025)}.card-info{padding:22px}.card-info h3{font:500 25px 'Playfair Display',serif;margin:0 0 8px;color:var(--wine)}.card-info p{font-size:13px;color:#8a7374;line-height:1.6;margin:0}
+.story{background:#68172f;color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.story h2{color:#fff}.story .sub{color:#e7c9d0;margin:0}.story-art{min-height:350px;border:1px solid #ffffff44;display:grid;place-items:center;background:radial-gradient(circle,#a33c5b,#68172f 70%);font-size:150px}
+.quote{padding:100px 8vw;text-align:center;background:#f7e6e4}.quote blockquote{font:italic 32px/1.4 'Playfair Display',serif;color:var(--wine);max-width:760px;margin:20px auto}.quote small{letter-spacing:.2em;text-transform:uppercase;color:#a35c6a;font-size:10px}
+footer{padding:35px 8vw;background:#2d111c;color:#f7dce1;display:flex;justify-content:space-between;gap:20px;font-size:11px;letter-spacing:.1em}
+.gallery{display:none;margin-top:70px;scroll-margin-top:100px}.gallery.open{display:block}
+.gallery h3{font:500 34px 'Playfair Display',serif;color:var(--wine);margin:0 0 30px}
+.flowers{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px;margin-bottom:36px}
+.flower{background:#fff;padding:24px 18px;border-radius:120px 120px 4px 4px;animation:rise .6s both;animation-delay:var(--d)}
+.flower svg{width:100%;max-width:170px;display:block;margin:0 auto 12px;overflow:visible}
+.flower h4{font:600 21px 'Playfair Display',serif;color:var(--wine);margin:0 0 6px}.flower p{font-size:13px;color:#806668;line-height:1.6;margin:0}
+.bloom{animation:bloom 1.1s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:var(--d);transform-origin:0 0}
+@keyframes bloom{from{transform:scale(0) rotate(-90deg)}to{transform:scale(1) rotate(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+button.btn{font-family:inherit;cursor:pointer}
+.buds{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px}
+.bud{border:0;background:none;padding:10px;cursor:pointer;font:600 17px 'Playfair Display',serif;color:var(--wine);animation:sway 3.2s ease-in-out infinite;animation-delay:var(--d)}
+.bud svg{width:100%;max-width:150px;display:block;margin:0 auto 8px;overflow:visible}
+.bud .head{transform:scale(.18);opacity:0;transition:transform 1s cubic-bezier(.2,.9,.3,1.3),opacity .5s}
+.bud .closed{transition:opacity .4s,transform .6s}
+.bud.on{animation:none}.bud.on .head{transform:scale(1) rotate(45deg);opacity:1}.bud.on .closed{opacity:0;transform:scale(1.6)}
+.meaning{min-height:80px;max-width:520px;margin:24px auto;font:italic 21px/1.5 'Playfair Display',serif;color:var(--rose)}
+#bouquetBox svg{display:block;width:min(100%,420px);margin:0 auto 28px;overflow:visible;animation:rise .7s both}
+.picks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:24px 0}
+.picks button{border:1px solid #ead8d5;background:#fff;border-radius:40px;padding:6px 16px 6px 8px;display:flex;align-items:center;gap:8px;font:600 13px 'DM Sans',sans-serif;color:var(--wine);cursor:pointer}
+.picks svg{width:34px;height:34px}
+#mine{display:block;width:min(100%,400px);margin:0 auto;overflow:visible}
+#who{font:500 20px 'Playfair Display',serif;text-align:center;padding:12px;border:0;border-bottom:2px solid var(--rose);background:transparent;color:var(--wine);max-width:100%}
+.scene{max-width:860px;margin:0 auto 26px;border-radius:180px 180px 6px 6px;overflow:hidden;box-shadow:0 24px 50px #65263a22;background:#f3b76a}
+#sky{display:block;width:100%;height:auto}
+.gf{cursor:pointer;outline:none}.gf .fr{fill:none;stroke:none}.gf:focus-visible .fr{stroke:#fff;stroke-width:3;stroke-dasharray:7 6}.gf:hover .gh{filter:brightness(1.1)}
+.gf .sway{transform-box:fill-box;transform-origin:50% 100%;animation:gsway 5s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes gsway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.mote{fill:#fff1b8;animation:mote 9s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes mote{0%,100%{transform:translate(0,0);opacity:0}50%{transform:translate(18px,-46px);opacity:.9}}
+.sunbar{display:flex;align-items:center;justify-content:center;gap:16px;font:600 13px 'DM Sans',sans-serif;color:#866c6d}
+#sunRange{width:min(100%,520px);accent-color:var(--rose);height:28px;cursor:pointer}
+.clock{font:500 44px 'Playfair Display',serif;color:var(--wine);margin:8px 0 0}
+@media(max-width:760px){.scene{border-radius:110px 110px 6px 6px}.clock{font-size:36px}.sunbar span{font-size:11px}}
+.story-art{position:relative;overflow:hidden;cursor:pointer;font-size:inherit}
+#storyArt{width:min(100%,380px);display:block;overflow:visible}
+#storyArt .stemS{stroke-dasharray:1;stroke-dashoffset:1}
+#storyArt .bloomS{transform:scale(0);transform-origin:0 0}
+.story-art.in #storyArt .stemS{animation:grow 1.4s ease-out both;animation-delay:var(--d)}
+.story-art.in #storyArt .bloomS{animation:bloom 1.2s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:var(--d)}
+@keyframes grow{to{stroke-dashoffset:0}}
+.story-art .hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#e7c9d0;opacity:.7}
+.sp{position:absolute;color:#f4a8b9;font-size:22px;opacity:0;animation:upfloat 7s ease-in infinite;pointer-events:none}
+.s1{left:12%;bottom:10%}.s2{left:80%;bottom:6%;animation-delay:2s}.s3{left:45%;bottom:2%;animation-delay:4s}.s4{left:28%;bottom:4%;animation-delay:5.5s}
+@keyframes upfloat{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.7}100%{transform:translateY(-300px) rotate(200deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){#storyArt .stemS{stroke-dashoffset:0}#storyArt .bloomS{transform:none}}
+dialog#sendDlg{border:0;padding:0;border-radius:6px;width:min(94vw,900px);max-height:92vh;background:var(--cream);color:var(--ink);box-shadow:0 30px 80px #2d111c66}
+#sendDlg::backdrop{background:#2d111ca8}
+.sd{display:grid;grid-template-columns:1fr 1fr;gap:0}.sd-form{padding:34px}.sd-form h3{font:500 34px 'Playfair Display',serif;color:var(--wine);margin:10px 0 14px}
+.sd-l{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#866c6d;margin:16px 0 6px;font-weight:700}
+.sd-form input,.sd-form textarea{width:100%;font:15px 'DM Sans',sans-serif;padding:11px 12px;border:1px solid #ead8d5;border-radius:3px;background:#fff;color:var(--ink)}
+.sd-form textarea{resize:vertical}
+.sd-picks{display:flex;flex-wrap:wrap;gap:8px}.sd-picks button{border:1px solid #ead8d5;background:#fff;border-radius:40px;padding:5px 12px 5px 6px;display:flex;align-items:center;gap:6px;font:600 12px 'DM Sans',sans-serif;color:var(--wine);cursor:pointer}
+.sd-picks button[aria-pressed="true"]{border-color:var(--rose);background:var(--pink)}.sd-picks svg{width:28px;height:28px}
+.sd-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.sd-chips button{border:0;background:#f3e3e1;color:#7a4552;border-radius:20px;padding:6px 12px;font:12px 'DM Sans',sans-serif;cursor:pointer}
+.sd-prev{background:#f7e6e4;padding:34px;display:flex;flex-direction:column;gap:18px;justify-content:center}
+.sd-card{background:#fffaf6;padding:22px 20px;text-align:center;box-shadow:0 14px 40px #65263a22;border-radius:120px 120px 4px 4px}
+.sd-card svg{width:min(100%,230px);display:block;margin:0 auto 6px;overflow:visible}
+.sd-to{overflow-wrap:anywhere;font:600 22px 'Playfair Display',serif;color:var(--wine);margin:0}.sd-msg{font:italic 18px/1.45 'Playfair Display',serif;color:var(--rose);margin:8px 0;overflow-wrap:anywhere}.sd-from{overflow-wrap:anywhere;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#a35c6a;margin:0}
+.sd-act{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.sd-ghost{background:transparent;color:var(--wine);border:1px solid var(--wine)}.sd-ghost:hover{color:#fff}
+.sd-note{font-size:11px;color:#866c6d;text-align:center;margin:0}
+@media(max-width:760px){.sd{grid-template-columns:1fr}.sd-form,.sd-prev{padding:24px}}
+.wtools{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:30px}
+.wtools input{width:min(100%,360px);font:15px 'DM Sans',sans-serif;padding:12px 16px;border:1px solid #ead8d5;border-radius:40px;background:#fff;color:var(--ink);text-align:center}
+.wchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.wchips button{border:1px solid #ead8d5;background:#fff;color:var(--wine);border-radius:30px;padding:7px 16px;font:600 12px 'DM Sans',sans-serif;cursor:pointer}
+.wchips button[aria-pressed="true"]{background:var(--wine);color:#fff;border-color:var(--wine)}
+.flower .reg{display:inline-block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);font-weight:700;margin-bottom:8px}
+@keyframes sway{0%,100%{transform:translate(0,0) rotate(-5deg)}50%{transform:translate(6px,-18px) rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:760px){nav{height:65px;padding:0 5vw}.links{display:none}.navbtn{padding:11px 14px;font-size:9px}.hero{grid-template-columns:1fr;padding:65px 7vw 30px;text-align:center}.intro{margin:0 auto 28px}.hero-art{height:390px}.glow{width:300px;height:300px}.bouquet{max-width:390px}.note{right:0;bottom:2%}.section{padding:75px 7vw}.cards{grid-template-columns:1fr;gap:18px}.card-art{height:240px}.story{grid-template-columns:1fr;gap:30px}.story-art{min-height:240px;font-size:110px}.quote blockquote{font-size:25px}footer{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+<nav><div class="logo">ASHVI</div><div class="links"><a href="#home">Home</a><a href="#collection">Collection</a><a href="#story">Our story</a><a href="#contact">Contact</a></div><a class="navbtn" href="#allflowers" data-open>Explore blooms</a></nav>
+<main>
+<section class="hero" id="home">
+<div><div class="eyebrow">The art of thoughtful gifting</div><h1>Love in<br><em>full bloom.</em></h1><p class="intro">Flowers say what words sometimes cannot. Discover thoughtfully gathered blooms, made to turn little moments into memories.</p><a class="btn" href="#allflowers" data-open aria-controls="allflowers">Discover the collection&nbsp; ↗</a></div>
+<div class="hero-art"><div class="glow"></div><span class="petal p1">✿</span><span class="petal p2">✽</span><span class="petal p3">❀</span><span class="petal p4">✿</span>
+<svg class="bouquet" viewBox="0 0 560 540" role="img" aria-label="Illustration of a romantic pink and red flower bouquet">
+<defs><linearGradient id="wrap" x2="1" y2="1"><stop stop-color="#f5c8c5"/><stop offset="1" stop-color="#b96b78"/></linearGradient><radialGradient id="red"><stop stop-color="#ff9caa"/><stop offset=".55" stop-color="#d52d54"/><stop offset="1" stop-color="#791a39"/></radialGradient><radialGradient id="pink"><stop stop-color="#fff2e9"/><stop offset=".65" stop-color="#f2a7ba"/><stop offset="1" stop-color="#c75b7b"/></radialGradient></defs>
+<g fill="none" stroke="#52734b" stroke-width="7" stroke-linecap="round"><path d="M275 330 Q210 190 155 105 M285 330 Q340 180 410 90 M280 330 Q260 175 275 65 M300 335 Q390 220 475 180 M260 335 Q150 230 80 205 M285 330 Q200 160 205 55"/></g>
+<g fill="#65835d"><ellipse cx="180" cy="225" rx="23" ry="55" transform="rotate(-48 180 225)"/><ellipse cx="390" cy="235" rx="23" ry="58" transform="rotate(48 390 235)"/><ellipse cx="235" cy="180" rx="18" ry="48" transform="rotate(-25 235 180)"/><ellipse cx="340" cy="180" rx="18" ry="48" transform="rotate(25 340 180)"/></g>
+<g>
+<g transform="translate(155 110)"><circle r="56" fill="url(#red)"/><g fill="#f68a9d"><ellipse cy="-25" rx="17" ry="30"/><ellipse cy="25" rx="17" ry="30"/><ellipse cx="-25" rx="30" ry="17"/><ellipse cx="25" rx="30" ry="17"/></g><circle r="17" fill="#7e1d39"/></g>
+<g transform="translate(275 70)"><circle r="62" fill="url(#pink)"/><g fill="#fff0e9"><ellipse cy="-28" rx="18" ry="34"/><ellipse cy="28" rx="18" ry="34"/><ellipse cx="-28" rx="34" ry="18"/><ellipse cx="28" rx="34" ry="18"/></g><circle r="17" fill="#e6a34f"/></g>
+<g transform="translate(410 105)"><circle r="55" fill="url(#red)"/><g fill="#f18ba0"><ellipse cy="-24" rx="17" ry="30"/><ellipse cy="24" rx="17" ry="30"/><ellipse cx="-24" rx="30" ry="17"/><ellipse cx="24" rx="30" ry="17"/></g><circle r="16" fill="#7c1d39"/></g>
+<g transform="translate(85 205)"><circle r="42" fill="url(#pink)"/><g fill="#fff0e9"><ellipse cy="-20" rx="14" ry="25"/><ellipse cy="20" rx="14" ry="25"/><ellipse cx="-20" rx="25" ry="14"/><ellipse cx="20" rx="25" ry="14"/></g><circle r="12" fill="#e5a44e"/></g>
+<g transform="translate(475 185)"><circle r="43" fill="url(#pink)"/><g fill="#fff0e9"><ellipse cy="-20" rx="14" ry="25"/><ellipse cy="20" rx="14" ry="25"/><ellipse cx="-20" rx="25" ry="14"/><ellipse cx="20" rx="25" ry="14"/></g><circle r="12" fill="#e5a44e"/></g>
+</g>
+<path d="M155 270 Q280 330 410 270 L350 500 Q280 530 210 500Z" fill="url(#wrap)" opacity=".95"/><path d="M155 270 Q280 365 410 270 L350 500 Q280 530 210 500Z" fill="none" stroke="#fff0e8" stroke-width="4"/><path d="M245 360 Q280 390 315 360 L300 520 Q280 535 260 520Z" fill="#f8dcd6" opacity=".65"/><path d="M245 365 Q280 395 315 365" fill="none" stroke="#fff5ee" stroke-width="5"/>
+</svg><div class="note">Made with love, always ♡</div></div>
+</section>
+<section class="section center" id="collection"><div class="eyebrow">A little something beautiful</div><h2>Find your kind of bloom</h2><p class="sub">Every arrangement has its own personality. Choose the one that says exactly what you feel.</p>
+<div class="cards"><article class="card" id="forever" role="button" tabindex="0" aria-controls="love" style="cursor:pointer"><div class="card-art">🌹</div><div class="card-info"><h3>Forever Yours</h3><p>Deep red roses for the moments that deserve a little romance.</p><p style="color:var(--rose);font-weight:700;margin-top:10px">See the flowers of love</p></div></article><article class="card" id="softly" role="button" tabindex="0" aria-controls="maker" style="cursor:pointer"><div class="card-art">🌷</div><div class="card-info"><h3>Softly, With Love</h3><p>Gentle pastel blooms, wrapped in a little bit of magic.</p><p style="color:var(--rose);font-weight:700;margin-top:10px">Make your own bouquet</p></div></article><article class="card" id="goldenCard" role="button" tabindex="0" aria-controls="golden" style="cursor:pointer"><div class="card-art">🌻</div><div class="card-info"><h3>Golden Hour</h3><p>Joyful seasonal flowers to brighten someone's whole day.</p><p style="color:var(--rose);font-weight:700;margin-top:10px">Chase the golden light</p></div></article></div>
+<div class="gallery" id="love"><h3>Flowers that say “I love you”</h3><p class="sub" style="margin-bottom:30px">Tap a closed bud to open it and read its meaning.</p><div class="buds"></div><p id="meaning" class="meaning" aria-live="polite">Which one will you open first?</p><div id="bouquetBox"></div><button class="btn" type="button" id="closeLove">Close</button></div>
+<div class="gallery" id="maker"><h3>Make a soft bouquet</h3><p class="sub">Tap up to 15 flowers, then write who it is for.</p>
+<div class="picks"></div><button class="btn" type="button" id="leaf" style="margin-bottom:24px">Add leaves</button><svg id="mine" viewBox="0 0 420 470" role="img" aria-label="Your bouquet"></svg>
+<input id="who" maxlength="24" placeholder="Their name" aria-label="Their name"><p class="meaning" id="tag" aria-live="polite">Pick your first flower.</p>
+<button class="btn" type="button" id="again">Start again</button> <button class="btn" type="button" id="closeMaker">Close</button></div>
+<div class="gallery" id="golden"><h3>Flowers in the golden hour</h3><p class="sub" style="margin-bottom:30px">Slide the sun down and watch the garden catch the light and grow. Tap a flower to hear what it says.</p>
+<div class="scene"><svg id="sky" viewBox="0 0 800 460" role="group" aria-label="A flower garden under a sun that moves from afternoon to dusk">
+<defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop id="sT" offset="0" stop-color="#f3b76a"/><stop id="sB" offset="1" stop-color="#ffe7b0"/></linearGradient><radialGradient id="sg"><stop id="sg0" offset="0" stop-color="#ffc04d" stop-opacity=".85"/><stop id="sg1" offset="1" stop-color="#ffc04d" stop-opacity="0"/></radialGradient></defs>
+<rect width="800" height="460" fill="url(#skyG)"/><circle id="sunGlow" r="200" fill="url(#sg)"/><g id="rays"><polygon/><polygon/><polygon/><polygon/><polygon/><polygon/></g><circle id="sunDisc" r="34" fill="#ffc04d"/>
+<path id="hillA" d="M0 330Q150 270 320 320T620 300T800 315V460H0Z" fill="#9db05c"/><path id="hillB" d="M0 385Q200 345 420 380T800 365V460H0Z" fill="#6c8a35"/>
+<g id="field"></g><rect id="tint" width="800" height="460" fill="#ffb84d" opacity=".16" pointer-events="none"/><g id="motes" pointer-events="none"></g></svg></div>
+<div class="sunbar"><span aria-hidden="true">Afternoon</span><input type="range" id="sunRange" min="0" max="100" value="0" aria-label="Position of the sun"><span aria-hidden="true">Dusk</span></div>
+<p class="clock" id="clock"></p><p class="meaning" id="mood" aria-live="polite"></p><button class="btn" type="button" id="closeGolden">Close</button></div>
+<div class="gallery" id="allflowers"><h3>Flowers of the world</h3><div class="wtools"><input id="wSearch" type="search" placeholder="Search flowers" aria-label="Search flowers"><div class="wchips" id="wChips"></div><p class="sub" id="wCount" aria-live="polite"></p></div><div class="flowers"></div><button class="btn" type="button" id="closeGallery">Close collection</button></div>
+</section>
+<section class="section story" id="story"><div><div class="eyebrow" style="color:#f4a8b9">A note from our studio</div><h2>More than flowers.<br><em>It's a feeling.</em></h2><p class="sub">We believe the smallest gestures can leave the biggest impressions. Each bouquet is created with care, a thoughtful eye, and a whole lot of heart.</p></div><div class="story-art" id="storyBox" role="button" tabindex="0" aria-label="A bouquet that blooms. Press to watch it bloom again"><span class="sp s1" aria-hidden="true">✿</span><span class="sp s2" aria-hidden="true">❀</span><span class="sp s3" aria-hidden="true">✽</span><span class="sp s4" aria-hidden="true">✿</span><svg id="storyArt" viewBox="0 0 420 420" aria-hidden="true"></svg><small class="hint">Tap to bloom again</small></div></section>
+<section class="quote"><small>A little reminder</small><blockquote>“Where flowers bloom, so does hope — and every day is a chance to begin again.”</blockquote><button class="btn" type="button" id="sendBtn" aria-haspopup="dialog">Send someone flowers</button></section>
+</main>
+<dialog id="sendDlg" aria-labelledby="sendTitle"><div class="sd">
+<div class="sd-form"><div class="eyebrow">A little something, sent with love</div><h3 id="sendTitle">Send someone flowers</h3>
+<p class="sd-l">Pick a flower</p><div class="sd-picks" id="sdPicks"></div>
+<label class="sd-l" for="sdTo">To</label><input id="sdTo" maxlength="80" placeholder="Name, email or phone with country code">
+<label class="sd-l" for="sdFrom">From</label><input id="sdFrom" maxlength="80" placeholder="Your name">
+<label class="sd-l" for="sdMsg">Message</label><textarea id="sdMsg" maxlength="140" rows="3"></textarea>
+<div class="sd-chips" id="sdChips"></div></div>
+<div class="sd-prev"><div class="sd-card" id="sdCard"><svg id="sdArt" viewBox="0 0 300 250" aria-hidden="true"></svg><p class="sd-to" id="sdOutTo"></p><p class="sd-msg" id="sdOutMsg"></p><p class="sd-from" id="sdOutFrom"></p></div>
+<div class="sd-act"><button class="btn" type="button" id="sdDirect">Email the card now</button><button class="btn" type="button" id="sdPic">Send card as photo</button><a class="btn" id="sdMail" target="_blank" rel="noopener">Send by email</a><a class="btn" id="sdWa" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn" type="button" id="sdCopy">Copy message</button><button class="btn sd-ghost" type="button" id="sdClose">Close</button></div>
+<p class="sd-note">“Email the card now” sends the flowers to the address in “To”. The email and WhatsApp buttons send text only. It doesn't place a delivery order.</p></div></div></dialog>
+<footer id="contact"><span>FLEUR. — LOVE IN FULL BLOOM</span><span>Made with care, for moments that matter ♡</span><span>© 2026 FLEUR STUDIO</span></footer>
+<script>
+// name, description, outer color, inner color, petals, petal width, petal length, center color
+const F=[
+['Rose','Classic red, for love.','#b3183f','#e0486a',8,26,32,'#7c1030'],
+['Tulip','Soft pink, for care.','#ee819f','#f8b4c5',6,25,36,'#e8b84a'],
+['Sunflower','Bright yellow, for joy.','#f2b600','#ffd447',16,10,40,'#5a3416'],
+['Lily','White, for new beginnings.','#e9dfea','#fff6f8',6,18,42,'#d98a2b'],
+['Daisy','Simple and cheerful.','#dfe3ea','#ffffff',18,8,37,'#f2b51d'],
+['Orchid','Purple, for elegance.','#9b4fa8','#d59adf',5,28,35,'#f5d35c'],
+['Lavender','Calm and gentle.','#7b66b5','#ab9ade',14,11,34,'#544083'],
+['Marigold','Warm orange, for festivals.','#e8780c','#ffaa22',20,14,32,'#b85300'],
+['Lotus','Pink, for purity.','#df6b92','#f9bfd0',10,19,42,'#e9b93f'],
+['Jasmine','Small, white and fragrant.','#e4e8d8','#fffef4',5,22,34,'#e6c84c'],
+['Hibiscus','Bold red-orange charm.','#d92d2d','#f7674e',5,36,38,'#f3c33b'],
+['Cherry Blossom','Light pink, for spring.','#f3a8bd','#ffd9e2',5,29,32,'#c4486c']];
+const ring=(n,w,l,c,off,scale)=>Array.from({length:n},(_,i)=>`<ellipse cy="${-l*.8}" rx="${w/1.6}" ry="${l}" fill="${c}" stroke="#0000001a" transform="rotate(${i*360/n+off}) scale(${scale})"/>`).join('');
+
+// name, meaning, outer, inner, shape, center, region
+const X=[
+['Chrysanthemum','Japan\'s imperial flower, for long life.','#e8b923','#fbe48a','p','#a8741a','Asia'],
+['Peony','Romance and good fortune.','#ec7fa0','#fbc0d0','f','#e9b84a','Asia'],
+['Camellia','Admiration, a quiet kind of love.','#d3395b','#f08aa2','f','#f1c84b','Asia'],
+['Plum Blossom','Courage through winter, hope in spring.','#f2a7bb','#fff0f3','r','#c4486c','Asia'],
+['Wisteria','Soft purple clusters, for patience.','#9a82cf','#c9b8ec','m','#e6d36a','Asia'],
+['Magnolia','Dignity and a love of nature.','#f6e3ea','#ffffff','b','#d9a14a','Asia'],
+['Azalea','Spring joy in bright pink.','#e0457f','#f59bbd','r','#f2d15a','Asia'],
+['Rhododendron','Nepal\'s national flower, bold and bright.','#c9243f','#ee6a7e','b','#f2c94c','Asia'],
+['Gardenia','Pure, sweet and fragrant.','#f4f1e8','#ffffff','f','#d9c36a','Asia'],
+['Frangipani','Tropical welcome, often worn in garlands.','#f7e9a8','#ffffff','b','#f0a63a','Asia'],
+['Tuberose','Heady evening scent, for devotion.','#f6efe4','#ffffff','s','#d8c46a','Asia'],
+['Osmanthus','Tiny golden flowers with a sweet scent.','#f0b43c','#fbd77a','p','#c4811f','Asia'],
+['Balloon Flower','Blue-violet stars that puff up before they open.','#6b6fd0','#a9acec','s','#f3e2a0','Asia'],
+['Hydrangea','Big round clusters of heartfelt thanks.','#6f9be0','#a9c6f4','r','#f5e083','Asia'],
+['Rose of Sharon','Korea\'s national flower, for endless blooming.','#d874b8','#f2b4dc','b','#b5316f','Asia'],
+['Bauhinia','Hong Kong\'s orchid tree flower.','#b4457f','#dd88b4','b','#f3c94d','Asia'],
+['Night Jasmine','Parijat, opens at dusk and drops at dawn.','#f7f3ea','#ffffff','s','#f08a2e','Asia'],
+['Champa','Soft, creamy blooms used in temple offerings.','#f4dfa6','#fff4cf','b','#e0a640','Asia'],
+['Poppy','Bright red, for remembrance.','#d82b2b','#f26a5a','r','#2e1a1f','Europe'],
+['Bluebell','Woodland bells, for humility.','#6a7fd1','#a5b3ee','s','#e8e4a0','Europe'],
+['Primrose','First flower of spring, for young love.','#f6d94e','#fff0a0','r','#e08a2a','Europe'],
+['Snowdrop','Hope, blooming through the snow.','#f1f6f0','#ffffff','b','#8fc07a','Europe'],
+['Foxglove','Tall spikes of purple bells.','#b35aa8','#e0a0d8','b','#f4e0a8','Europe'],
+['Cornflower','Clear blue, for delicacy.','#4f77d6','#8fb0f2','d','#3a3f8f','Europe'],
+['Violet','Modesty and faithful love.','#6b4fb5','#a690e0','r','#f3d052','Europe'],
+['Pansy','Playful faces, for loving thoughts.','#7a4da8','#f0c84e','r','#3b1d52','Europe'],
+['Edelweiss','The Alpine star, for courage.','#efeee6','#ffffff','s','#d2c670','Europe'],
+['Daffodil','Rebirth, a cheerful yellow trumpet.','#f5c518','#ffe36a','b','#e88a1a','Europe'],
+['Hyacinth','Dense, fragrant spikes of spring.','#6c63c8','#a8a2ec','s','#4a428f','Europe'],
+['Lily of the Valley','Tiny white bells, for happiness returning.','#f4f7f0','#ffffff','b','#a8c88a','Europe'],
+['Anemone','Windflower, for anticipation.','#c43a7a','#ee86b4','r','#2a1f3d','Europe'],
+['Carnation','Fascination and deep affection.','#e0476a','#f6a0b4','p','#b82e50','Europe'],
+['Sweet Pea','Delicate, ruffled, and a thank-you.','#e58fc0','#f8cde5','r','#b5528c','Europe'],
+['Buttercup','Shiny golden cups, for cheerfulness.','#f4c400','#ffe566','r','#d89a00','Europe'],
+['Iris','Messenger flower, for hope and wisdom.','#5a4db3','#9a8fe0','t','#f2c94c','Europe'],
+['Snapdragon','Little dragon mouths, for grace.','#e65b6e','#f7a8b4','t','#f4d56a','Europe'],
+['Hollyhock','Tall cottage-garden spires.','#d46a9a','#f2aecb','r','#f1d06a','Europe'],
+['Lilac','Fragrant first love.','#a98bd0','#d4c1ee','m','#7a58a8','Europe'],
+['Crocus','Early bloom, for cheerfulness.','#8e5bc7','#c4a2ec','t','#f08a1e','Europe'],
+['Chamomile','Calm, like the tea it makes.','#f5f3ea','#ffffff','d','#f0b81e','Europe'],
+['Lupin','Colourful towers of pea-like flowers.','#7d5bd0','#d09bd8','m','#f3e07a','Europe'],
+['Protea','South Africa\'s national flower, for courage.','#e0587a','#f6a8bc','p','#f3e3c0','Africa'],
+['African Violet','Small and velvety, for devotion.','#6a46b0','#a98ee0','r','#f3d34c','Africa'],
+['Bird of Paradise','Orange and blue, like a tropical bird.','#f08a1e','#ffc864','s','#2f64c4','Africa'],
+['Gerbera','Big cheerful daisy for happiness.','#ee5f45','#ff9d7e','d','#4a2a1a','Africa'],
+['Clivia','Bright orange trumpets in shade.','#ec7a1e','#ffb35e','b','#f6d36a','Africa'],
+['Agapanthus','Flower of love, in blue globes.','#5f87d8','#9db9f0','s','#e6e8ff','Africa'],
+['Red Hot Poker','Fiery torches of orange and yellow.','#e8561e','#f7c33a','p','#f2d36a','Africa'],
+['Calla Lily','Elegant and graceful, for beauty.','#f4efe6','#ffffff','b','#f0c030','Africa'],
+['Gazania','Sun-loving, opens in the daylight.','#ef7a28','#ffc050','d','#5a2e1a','Africa'],
+['Freesia','Sweet scent, for friendship.','#f2d34f','#fff0a0','s','#e09a1e','Africa'],
+['Geranium','Colourful pots on windowsills.','#d9304a','#f5788a','r','#8f1a30','Africa'],
+['Desert Rose','Blooms where little else will.','#e2517d','#f7a0ba','b','#f7e0a0','Africa'],
+['Aloe Flower','Orange spikes from a healing plant.','#ec6a2a','#f7b070','s','#a8541a','Africa'],
+['Blue Water Lily','Sacred flower of ancient Egypt.','#6a8fe0','#aac4f6','s','#f4d34c','Africa'],
+['Flame Lily','Zimbabwe\'s national flower, a flame.','#e0302a','#f4c030','s','#8f1a1a','Africa'],
+['Dahlia','Mexico\'s national flower, for dignity.','#c4306a','#f080aa','f','#f2c04a','N. America'],
+['Cosmos','Order and harmony in the breeze.','#e85a98','#f8a8cc','t','#f0c44a','N. America'],
+['Zinnia','Lasting affection, in every colour.','#e8452e','#f89a6a','p','#f2c04a','N. America'],
+['Poinsettia','Red winter leaves from Mexico.','#c4182e','#e8526a','b','#f0d04a','N. America'],
+['Black-eyed Susan','Golden prairie daisies.','#f2b21e','#ffd870','d','#2e1a10','N. America'],
+['Coneflower','Prairie flower with a spiky centre.','#d45aa0','#f0a0cc','d','#b8641a','N. America'],
+['Bluebonnet','Texas state flower, a blue carpet.','#4a5fd0','#8a9af0','b','#f3f0ff','N. America'],
+['California Poppy','Golden state flower, closes at night.','#f58a14','#ffc860','r','#f0a010','N. America'],
+['Columbine','Spurred flowers beloved by hummingbirds.','#7a5fd0','#e8e0ff','s','#f3e07a','N. America'],
+['Trillium','Three petals in forest shade.','#f4f1ea','#ffffff','t','#d8c050','N. America'],
+['Passionflower','Intricate, from the Amazon, for faith.','#7a4fc4','#c8a8f0','s','#3a8f8a','S. America'],
+['Petunia','Trumpets in every colour, from South America.','#c43a9a','#f090d0','b','#f4e07a','S. America'],
+['Fuchsia','Dancing earrings of pink and purple.','#d8307a','#9a50c8','t','#f4c0e0','S. America'],
+['Bougainvillea','Paper-bright bracts that cover walls.','#d4308a','#f070b8','b','#f6e8a0','S. America'],
+['Ceibo','Argentina\'s national flower, bright red.','#d9202a','#f2606a','t','#8f1a1a','S. America'],
+['Peruvian Lily','Alstroemeria, for friendship and support.','#f07a9a','#fbc4d2','t','#f6d34a','S. America'],
+['Heliconia','Lobster claw, a tropical showpiece.','#e8302a','#f8b030','t','#f6d36a','S. America'],
+['Cattleya Orchid','Brazil\'s ruffled orchid queen.','#b44fb8','#e8a0ec','b','#f4d34c','S. America'],
+['Amaryllis','Big, bold trumpets of winter.','#d4202e','#f26070','s','#f4e8a0','S. America'],
+['Lapacho','Pink trumpet tree, Paraguay\'s pride.','#e0509a','#f4a0cc','b','#f6e07a','S. America'],
+['Kangaroo Paw','Fuzzy paw-shaped Australian flower.','#e03a2a','#4a9a4a','s','#f4d34c','Oceania'],
+['Waratah','New South Wales\' emblem, for resilience.','#c4182a','#ee5a6a','p','#f4c0a0','Oceania'],
+['Banksia','Bottle-brush cones of gold.','#e0a01e','#f6d46a','p','#7a4a1a','Oceania'],
+['Golden Wattle','Australia\'s national flower.','#f4c81e','#ffe870','p','#d89a14','Oceania'],
+['Sturt\'s Desert Pea','Red with a dark glossy eye.','#d41a2a','#f45a66','s','#1e1018','Oceania'],
+['Bottlebrush','Red brushes loved by honeyeaters.','#d4202a','#f06068','p','#f4c04a','Oceania'],
+['Kowhai','New Zealand\'s golden bells.','#f4c21e','#ffe46a','b','#d8901a','Oceania'],
+['Pohutukawa','The New Zealand Christmas tree.','#d4202e','#f26a6a','p','#f4d84a','Oceania'],
+['Manuka','Tiny white blooms behind famous honey.','#f6f0ea','#ffffff','r','#e0a050','Oceania'],
+['Flannel Flower','Soft, felted white daisies.','#f2efe0','#ffffff','d','#b8c890','Oceania'],
+['Grevillea','Spidery flowers, a bird favourite.','#e8402a','#f89a5a','s','#f4c04a','Oceania'],
+['Boronia','Tiny pink stars with a strong scent.','#e87aa8','#f8c0d6','r','#f0d06a','Oceania']
+];
+const SHP={r:[5,30,33],m:[10,19,38],d:[18,9,38],s:[6,17,40],f:[14,17,34],t:[6,24,36],p:[22,12,34],b:[5,22,42]};
+const REGION={Rose:'Europe',Tulip:'Asia',Sunflower:'N. America',Lily:'Europe',Daisy:'Europe',Orchid:'Asia',Lavender:'Europe',Marigold:'N. America',Lotus:'Asia',Jasmine:'Asia',Hibiscus:'Asia','Cherry Blossom':'Asia'};
+// every flower in the world collection: name, meaning, outer, inner, petals, width, length, center, region
+const W=[...F.map(f=>[...f,REGION[f[0]]]),...X.map(([a,b,c,d,sh,m,r])=>[a,b,c,d,...SHP[sh],m,r])].sort((a,b)=>a[0].localeCompare(b[0]));
+const box=document.querySelector('.flowers'),gallery=document.getElementById('allflowers');
+
+const wSearch=document.getElementById('wSearch'),wChips=document.getElementById('wChips'),wCount=document.getElementById('wCount');
+const REG=['All','Asia','Europe','Africa','N. America','S. America','Oceania'];
+let wReg='All',wQ='';
+wChips.innerHTML=REG.map(r=>`<button type="button" aria-pressed="${r==='All'}">${r}</button>`).join('');
+function renderWorld(){
+  const q=wQ.trim().toLowerCase();
+  const list=W.filter(f=>(wReg==='All'||f[8]===wReg)&&(!q||(f[0]+' '+f[1]+' '+f[8]).toLowerCase().includes(q)));
+  box.innerHTML=list.length?list.map(([name,text,c1,c2,n,w,l,mid,reg],i)=>`<article class="flower" style="--d:${Math.min(i,11)*.08}s"><svg viewBox="-80 -80 160 160" aria-hidden="true"><g class="bloom" style="--d:${Math.min(i,11)*.08+.15}s">${ring(n,w,l,c1,0,1)}${ring(n,w,l,c2,180/n,.66)}<circle r="14" fill="${mid}"/></g></svg><h4>${name}</h4><span class="reg">${reg}</span><p>${text}</p></article>`).join(''):'<p class="sub" style="grid-column:1/-1">No flowers match that. Try another word or region.</p>';
+  wCount.textContent=`${list.length} ${list.length===1?'flower':'flowers'} from around the world`;
+}
+wSearch.addEventListener('input',()=>{wQ=wSearch.value;renderWorld();});
+wChips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;wReg=b.textContent;[...wChips.children].forEach(c=>c.setAttribute('aria-pressed',c===b));renderWorld();});
+function openGallery(e){
+  e.preventDefault();
+  wReg='All';wQ='';wSearch.value='';[...wChips.children].forEach(c=>c.setAttribute('aria-pressed',c.textContent==='All'));renderWorld();
+  gallery.classList.add('open');
+  gallery.scrollIntoView({behavior:'instant'});
+  fly(e.currentTarget);
+}
+// flowers burst out of the clicked button, swirl across the screen, then fade away
+function fly(btn){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const r=btn.getBoundingClientRect(),W=innerWidth,H=innerHeight;
+  const x=Math.min(Math.max(r.left+r.width/2,0),W),y=Math.min(Math.max(r.top,0),H);
+  for(let i=0;i<40;i++){
+    const [,,c1,c2,n,w,l,mid]=F[i%F.length],size=34+Math.random()*46;
+    const el=document.createElement('div');
+    el.setAttribute('aria-hidden','true');
+    el.style.cssText=`position:fixed;left:0;top:0;width:${size}px;height:${size}px;pointer-events:none;z-index:50`;
+    el.innerHTML=`<svg viewBox="-80 -80 160 160" width="100%" height="100%">${ring(n,w,l,c1,0,1)}${ring(n,w,l,c2,180/n,.66)}<circle r="14" fill="${mid}"/></svg>`;
+    document.body.appendChild(el);
+    const at=(px,py,deg,sc,o)=>({transform:`translate(${px-size/2}px,${py-size/2}px) rotate(${deg}deg) scale(${sc})`,opacity:o});
+    const mx=Math.random()*W,my=Math.random()*H*.8,turn=Math.random()*720-360;
+    el.animate([at(x,y,0,0,1),at(mx,my,turn,1.2,1),at(mx+Math.random()*200-100,H+80,turn*2,.8,0)],
+      {duration:2400+Math.random()*1600,delay:i*30,easing:'ease-in-out',fill:'both'}).onfinish=()=>el.remove();
+  }
+  // each collection card flies in from the middle of the screen
+  [...box.children].slice(0,16).forEach((card,i)=>{
+    const c=card.getBoundingClientRect();
+    card.style.animation='none';
+    card.animate([{transform:`translate(${W/2-c.left-c.width/2}px,${H/2-c.top-c.height/2}px) scale(.1) rotate(-220deg)`,opacity:0},{transform:'none',opacity:1}],
+      {duration:1100,delay:600+Math.min(i,11)*120,easing:'cubic-bezier(.2,.8,.3,1)',fill:'backwards'});
+  });
+}
+document.querySelectorAll('[data-open]').forEach(a=>a.addEventListener('click',openGallery));
+document.getElementById('closeGallery').addEventListener('click',()=>{gallery.classList.remove('open');document.getElementById('collection').scrollIntoView();});
+// flowers that mean love: name, meaning, outer color, inner color, petals, width, length, center
+const L=[
+['Red Rose','Deep, true love. "My heart is yours."','#b3183f','#e0486a',8,26,32,'#7c1030'],
+['Red Tulip','A declaration of love. "I love you completely."','#d6293e','#f4606c',6,25,36,'#f0c04a'],
+['Red Carnation','Admiration and a love that runs deep.','#c4213f','#f2566f',18,18,32,'#9a1230'],
+['Forget-Me-Not','Faithful love. "I will always remember you."','#5b83d6','#90b0f0',5,32,32,'#f5cf45'],
+['Peony','Romance and a happy life together.','#ec7fa0','#fbc0d0',12,28,36,'#e9b84a'],
+['Red Chrysanthemum','"I love you", said with warmth and loyalty.','#a81c32','#dc4454',22,9,40,'#e5a830']];
+const love=document.getElementById('love'),buds=love.querySelector('.buds'),meaning=document.getElementById('meaning');
+function openLove(){
+  meaning.textContent='Which one will you open first?';
+  buds.innerHTML=L.map(([name,,c1,c2,n,w,l,mid],i)=>`<button type="button" class="bud" data-i="${i}" aria-pressed="false" style="--d:${-i*.5}s"><svg viewBox="-80 -80 160 160" aria-hidden="true"><path d="M0 20V78" stroke="#52734b" stroke-width="6"/><ellipse cx="14" cy="58" rx="7" ry="17" fill="#65835d" transform="rotate(48 14 58)"/><g class="closed"><path d="M0 -48C34 -22 34 24 0 32C-34 24 -34 -22 0 -48Z" fill="${c1}"/><path d="M0 -40C17 -12 12 20 0 30C-12 20 -17 -12 0 -40Z" fill="${c2}"/><path d="M-27 6Q-20 36 0 34Q20 36 27 6Q8 26 0 16Q-8 26 -27 6Z" fill="#65835d"/></g><g class="head">${ring(n,w,l,c1,0,1)}${ring(n,w,l,c2,180/n,.66)}<circle r="14" fill="${mid}"/></g></svg>${name}</button>`).join('');
+  love.classList.add('open');
+  love.scrollIntoView({behavior:'instant'});
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)[...buds.children].forEach((b,i)=>b.animate([{translate:`${i%2?60:-60}vw -200px`,opacity:0},{translate:'0 0',opacity:1}],{duration:1400,delay:i*150,easing:'ease-out',fill:'backwards'}));
+}
+buds.addEventListener('click',e=>{
+  const b=e.target.closest('.bud');if(!b)return;
+  const open=b.classList.toggle('on');b.setAttribute('aria-pressed',open);
+  meaning.textContent=open?`${L[b.dataset.i][0]}: ${L[b.dataset.i][1]}`:'Which one will you open first?';
+});
+const forever=document.getElementById('forever');
+forever.addEventListener('click',openLove);
+forever.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLove();}});
+document.getElementById('closeLove').addEventListener('click',()=>{love.classList.remove('open');forever.scrollIntoView();});
+// extra motion: a heart burst when a bud opens, and petals trailing the pointer
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const tones=['#e0486a','#f8b4c5','#b3183f','#f7a1b5','#ffd9e2'];
+  const piece=(x,y,size,heart)=>{
+    const el=document.createElement('span'),c=tones[Math.random()*tones.length|0];
+    el.setAttribute('aria-hidden','true');
+    el.style.cssText=`position:fixed;left:${x}px;top:${y}px;pointer-events:none;z-index:60;`+(heart?`color:${c};font-size:${size*1.6}px;line-height:1`:`width:${size}px;height:${size*1.35}px;background:${c};border-radius:100% 0 100% 0`);
+    if(heart)el.textContent='\u2665';
+    document.body.appendChild(el);return el;
+  };
+  const move=(el,frames,time)=>el.animate(frames,{duration:time,easing:'ease-out',fill:'forwards'}).onfinish=()=>el.remove();
+  buds.addEventListener('click',e=>{
+    const b=e.target.closest('.bud');if(!b||!b.classList.contains('on'))return;
+    const r=b.querySelector('svg').getBoundingClientRect();
+    for(let i=0;i<32;i++){
+      const a=i/32*Math.PI*2,d=70+Math.random()*130,dx=Math.cos(a)*d,dy=Math.sin(a)*d;
+      move(piece(r.left+r.width/2,r.top+r.height/2,8+Math.random()*9,i%2),[{transform:'scale(.2)',opacity:1},{transform:`translate(${dx}px,${dy}px) scale(1.2) rotate(${dx}deg)`,opacity:1,offset:.6},{transform:`translate(${dx*1.15}px,${dy+90}px) rotate(${dx*2}deg)`,opacity:0}],1500);
+    }
+  });
+  let last=0;
+  addEventListener('pointermove',e=>{
+    if(e.timeStamp-last<90)return;last=e.timeStamp;
+    move(piece(e.clientX,e.clientY,9),[{transform:'none',opacity:.8},{transform:`translate(${Math.random()*40-20}px,60px) rotate(180deg) scale(.3)`,opacity:0}],900);
+  });
+}
+// meaning shows first, then a bouquet of the chosen flower opens below it
+const bouquetBox=document.getElementById('bouquetBox');
+let bouquetTimer;
+function clearBouquet(){clearTimeout(bouquetTimer);bouquetBox.innerHTML='';}
+function showBouquet(i){
+  const [name,,c1,c2,n,w,l,mid]=L[i];
+  const spots=[[130,140],[210,85],[290,140],[85,215],[170,195],[255,200],[335,215]];
+  bouquetBox.innerHTML=`<svg viewBox="0 0 420 460" role="img" aria-label="Bouquet of ${name}"><g stroke="#52734b" stroke-width="5" fill="none">${spots.map(([x,y])=>`<path d="M210 340Q${(x+210)/2} ${y+60} ${x} ${y}"/>`).join('')}</g>${spots.map(([x,y],k)=>`<g transform="translate(${x} ${y}) scale(.62)"><g class="bloom" style="--d:${.4+k*.18}s">${ring(n,w,l,c1,k*11,1)}${ring(n,w,l,c2,180/n+k*11,.66)}<circle r="14" fill="${mid}"/></g></g>`).join('')}<path d="M75 255Q210 325 345 255L255 440Q210 455 165 440Z" fill="#f2c4c4"/><path d="M160 345Q210 372 260 345" stroke="#64142d" stroke-width="10" fill="none"/></svg>`;
+  bouquetBox.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+buds.addEventListener('click',e=>{
+  const b=e.target.closest('.bud');if(!b)return;
+  clearBouquet();
+  [...buds.children].forEach(o=>{if(o!==b){o.classList.remove('on');o.setAttribute('aria-pressed','false');}});
+  if(!b.classList.contains('on'))return;
+  meaning.scrollIntoView({behavior:'smooth',block:'center'});
+  bouquetTimer=setTimeout(()=>showBouquet(b.dataset.i),2200);
+});
+document.getElementById('closeLove').addEventListener('click',clearBouquet);
+forever.addEventListener('click',clearBouquet);
+// Softly, With Love: build a pastel bouquet one flower at a time
+const P=[
+['Blush Rose','#f3a2b5','#fbd0da',8,26,32,'#d9718c'],
+['Peach Tulip','#f7b093','#ffd6c2',6,25,36,'#e9a94a'],
+['Lilac','#b9a3e0','#dccdf5',5,30,32,'#f3d36b'],
+['Cream Daisy','#f1e3c2','#fffaf0',18,8,37,'#f2b838'],
+['Sky Blossom','#9fc4ea','#d3e6fa',5,32,32,'#f5d35c']];
+F.forEach(([name,,c1,c2,n,w,l,mid])=>{if(!['Daisy','Tulip'].includes(name))P.push([name,c1,c2,n,w,l,mid]);});
+const maker=document.getElementById('maker'),mine=document.getElementById('mine'),who=document.getElementById('who'),tag=document.getElementById('tag'),picks=maker.querySelector('.picks');
+// real flower photos come from each flower's Wikipedia page; the drawing shows until one loads, or if none does
+const wiki={'Blush Rose':'Rose','Peach Tulip':'Tulip','Lilac':'Syringa vulgaris','Cream Daisy':'Bellis perennis','Sky Blossom':'Myosotis','Sunflower':'Common sunflower','Lily':'Lilium','Lotus':'Nelumbo nucifera','Orchid':'Phalaenopsis','Marigold':'Tagetes','Lavender':'Lavandula','Jasmine':'Jasminum'};
+const photos={};
+const head=f=>photos[f[0]]?`<circle r="62" fill="#fff"/><svg x="-58" y="-58" width="116" height="116" viewBox="0 0 116 116" style="border-radius:50%;overflow:hidden;clip-path:circle(50%)"><image href="${photos[f[0]]}" width="116" height="116" preserveAspectRatio="xMidYMid slice"/></svg>`:drawn(f);
+const drawn=([,c1,c2,n,w,l,mid])=>ring(n,w,l,c1,0,1)+ring(n,w,l,c2,180/n,.66)+`<circle r="14" fill="${mid}"/>`;
+const places=[[210,95],[135,135],[285,135],[210,185],[90,215],[330,215],[150,225],[270,225],[150,75],[270,75],[65,150],[355,150],[210,250],[105,265],[315,265]];
+let chosen=[],leaves=0;
+// each entry: x, y, rotation of one pair of leaves
+const sprigs=[[75,160,-55],[345,160,55],[165,70,-18],[255,70,18],[60,265,-80],[360,265,80]];
+const leafArt=()=>sprigs.slice(0,leaves).map(([x,y,r],k)=>`<path d="M210 340L${x} ${y}" stroke="#7d9a72" stroke-width="4"/><g transform="translate(${x} ${y}) rotate(${r})"><g ${k===leaves-1?'class="bloom" style="--d:0s"':''}><ellipse cy="-24" rx="14" ry="30" fill="#8fae80"/><ellipse cx="-19" cy="10" rx="11" ry="25" fill="#6f9165" transform="rotate(-38 -19 10)"/><ellipse cx="19" cy="10" rx="11" ry="25" fill="#a9c29a" transform="rotate(38 19 10)"/></g></g>`).join('');
+function caption(){
+  const name=who.value.trim();
+  tag.textContent=chosen.length?`${name?'For '+name:'For someone special'}, softly, with love. (${chosen.length} of ${places.length} flowers)`:'Pick your first flower.';
+}
+function draw(){
+  mine.innerHTML=leafArt()+`<g stroke="#7d9a72" stroke-width="5" fill="none">${chosen.map((_,k)=>{const [x,y]=places[k];return `<path d="M210 340Q${(x+210)/2} ${y+60} ${x} ${y}"/>`}).join('')}</g>`+
+  chosen.map((f,k)=>`<g transform="translate(${places[k]}) scale(.64)"><g ${k===chosen.length-1?'class="bloom" style="--d:0s"':''}>${head(P[f])}</g></g>`).join('')+
+  '<path d="M80 260Q210 325 340 260L255 445Q210 462 165 445Z" fill="#f6d5d0"/><path d="M160 350Q210 376 260 350" stroke="#b96b78" stroke-width="10" fill="none"/>';
+  caption();
+}
+picks.innerHTML=P.map((f,i)=>`<button type="button" data-i="${i}"><svg viewBox="-80 -80 160 160" aria-hidden="true">${head(f)}</svg>${f[0]}</button>`).join('');
+const leafButton=document.getElementById('leaf');
+function showPicks(){picks.querySelectorAll('button svg').forEach((el,i)=>el.innerHTML=head(P[i]));}
+P.forEach(async([name])=>{
+  try{
+    const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(wiki[name]||name));
+    const src=(await r.json()).thumbnail.source;
+    const img=new Image();img.src=src;await img.decode();
+    photos[name]=src;showPicks();draw();
+  }catch(_){}
+});
+// the last flower redraws without re-blooming while a leaf is added
+leafButton.addEventListener('click',()=>{if(leaves<sprigs.length){leaves++;draw();mine.querySelectorAll('g[transform*="scale(.64)"] .bloom').forEach(g=>g.classList.remove('bloom'));}leafButton.disabled=leaves===sprigs.length;});
+picks.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&chosen.length<places.length){chosen.push(+b.dataset.i);draw();}});
+who.addEventListener('input',caption);
+function openMaker(){maker.classList.add('open');draw();maker.scrollIntoView();}
+const softly=document.getElementById('softly');
+softly.addEventListener('click',openMaker);
+softly.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openMaker();}});
+document.getElementById('again').addEventListener('click',()=>{chosen=[];leaves=0;leafButton.disabled=false;who.value='';draw();});
+document.getElementById('closeMaker').addEventListener('click',()=>{maker.classList.remove('open');softly.scrollIntoView();});
+
+// Golden Hour: a sun slider turns the sky from bright afternoon to last light
+const golden=document.getElementById('golden'),goldenCard=document.getElementById('goldenCard'),sun=document.getElementById('sunRange'),mood=document.getElementById('mood'),clock=document.getElementById('clock');
+const $=id=>document.getElementById(id);
+const sT=$('sT'),sB=$('sB'),sg0=$('sg0'),sg1=$('sg1'),sunDisc=$('sunDisc'),sunGlow=$('sunGlow'),rays=$('rays'),hillA=$('hillA'),hillB=$('hillB'),tint=$('tint'),motes=$('motes'),field=$('field');
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,k)=>{const A=hex(a),B=hex(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*k).toString(16).padStart(2,'0')).join('');};
+// colors at three moments: 3 pm, golden hour (about 5:48 pm), last light
+const pal={top:['#6fb1e6','#f3b76a','#4a3566'],bot:['#e3f2f6','#ffe7b0','#f08b5e'],sun:['#fff8dc','#ffc04d','#ff6a3d'],tint:['#ffffff','#ffb84d','#a24a7c'],hA:['#a9cf93','#9db05c','#4a4f63'],hB:['#79a862','#6c8a35','#2a3a3f']};
+// flower from F, x, head height, size
+const FL=[[2,95,215,.62],[7,190,262,.5],[1,290,205,.56],[10,395,255,.54],[4,500,222,.52],[8,600,205,.56],[2,705,248,.6]];
+field.innerHTML=FL.map(([,x])=>`<ellipse class="sh" cx="${x}" cy="414" rx="30" ry="5" fill="#1d0f26" opacity=".2"/>`).join('')+
+FL.map(([f],i)=>{
+  const [,,c1,c2,n,w,l,mid]=F[f];
+  return `<g class="gf" tabindex="0" role="button" data-i="${f}" aria-label="${F[f][0]}: ${F[f][1]}"><g class="sway" style="--d:${-i*.7}s"><path class="stem" stroke="#5f8a4f" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse class="leaf" rx="8" ry="22" fill="#6f9a5a"/><g class="gh">${ring(n,w,l,c1,0,1)+ring(n,w,l,c2,180/n,.66)+`<circle r="14" fill="${mid}"/>`}</g></g><circle class="fr"/></g>`;
+}).join('');
+const gfs=[...field.querySelectorAll('.gf')];
+// stems and leaves stay the same size; only the flower heads grow (none at 3 pm, then they slowly grow as the sun moves)
+let bloomF=1;
+function grow(k){
+  const sz=1.1*Math.pow(k,.85)*bloomF;
+  gfs.forEach((g,i)=>{
+    const [,x,y,s]=FL[i],bend=i%2?-16:16,hs=s*sz,mx=x+bend/2,my=207+y/2,lx=mx+(bend>0?-18:18);
+    g.querySelector('.stem').setAttribute('d',`M${x} 414Q${x+bend} ${(414+y)/2} ${x} ${y}`);
+    const lf=g.querySelector('.leaf');
+    lf.setAttribute('cx',lx);lf.setAttribute('cy',my+10);lf.setAttribute('transform',`rotate(${bend>0?-60:60} ${lx} ${my+10})`);
+    g.querySelector('.gh').setAttribute('transform',`translate(${x} ${y}) scale(${hs})`);
+    const fr=g.querySelector('.fr');fr.setAttribute('cx',x);fr.setAttribute('cy',y);fr.setAttribute('r',Math.max(hs*82,18));
+  });
+}
+const shadows=[...field.querySelectorAll('.sh')];
+motes.innerHTML=Array.from({length:10},(_,i)=>`<circle class="mote" cx="${60+i*78}" cy="${250+(i*53%130)}" r="${2+i%3}" style="--d:${-i*.9}s"/>`).join('');
+let band=-1;
+function light(force){
+  const t=+sun.value,k=t/100,g=Math.max(0,1-Math.abs(t-72)/40);
+  const ramp=a=>t<=70?mix(a[0],a[1],t/70):mix(a[1],a[2],(t-70)/30);
+  const col=ramp(pal.sun),sx=520+t*1.7,sy=70+Math.pow(k,1.5)*270;
+  sT.setAttribute('stop-color',ramp(pal.top));sB.setAttribute('stop-color',ramp(pal.bot));
+  sunDisc.setAttribute('cx',sx);sunDisc.setAttribute('cy',sy);sunDisc.setAttribute('fill',col);
+  sunGlow.setAttribute('cx',sx);sunGlow.setAttribute('cy',sy);sunGlow.setAttribute('r',110+k*150);
+  sg0.setAttribute('stop-color',col);sg1.setAttribute('stop-color',col);
+  [...rays.children].forEach((p,n)=>{
+    const a1=1.75+n*.17,a2=a1+.07,L=900;
+    p.setAttribute('points',`${sx},${sy} ${sx+Math.cos(a1)*L},${sy+Math.sin(a1)*L} ${sx+Math.cos(a2)*L},${sy+Math.sin(a2)*L}`);
+    p.setAttribute('fill',col);p.setAttribute('opacity',(.05+.17*g).toFixed(3));
+  });
+  hillA.setAttribute('fill',ramp(pal.hA));hillB.setAttribute('fill',ramp(pal.hB));
+  tint.setAttribute('fill',ramp(pal.tint));tint.setAttribute('opacity',t<=70?.16*t/70:.16+.14*(t-70)/30);
+  grow(k);
+  const len=14+k*k*90;
+  shadows.forEach((s,i)=>{s.setAttribute('cx',FL[i][1]-len*.55);s.setAttribute('rx',14+len*.55);s.setAttribute('opacity',(.1+.18*k).toFixed(3));});
+  motes.style.opacity=(.15+.85*g).toFixed(2);
+  const m=900+Math.round(t*2.4),hr=Math.floor(m/60);
+  clock.textContent=`${hr>12?hr-12:hr}:${String(m%60).padStart(2,'0')} pm`;
+  sun.setAttribute('aria-valuetext',clock.textContent);
+  const b=t<25?0:t<55?1:t<88?2:3;
+  if(force||b!==band){band=b;mood.textContent=['Bright afternoon. Every colour is crisp and flat.','The light is softening and the shadows are stretching.','Golden hour. Every petal is lit from behind.','Last light. The garden turns to embers.'][b];}
+}
+sun.addEventListener('input',()=>light());
+function sparkle(el){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.25;
+  for(let n=0;n<14;n++){
+    const d=document.createElement('span'),sz=4+Math.random()*5,a=Math.random()*Math.PI*2,dist=30+Math.random()*60;
+    d.setAttribute('aria-hidden','true');
+    d.style.cssText=`position:fixed;left:${cx}px;top:${cy}px;width:${sz}px;height:${sz}px;border-radius:50%;background:#ffd36b;box-shadow:0 0 8px #ffc04d;pointer-events:none;z-index:60`;
+    document.body.appendChild(d);
+    d.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*dist}px,${Math.sin(a)*dist-40}px)`,opacity:0}],{duration:900+Math.random()*700,easing:'ease-out',fill:'forwards'}).onfinish=()=>d.remove();
+  }
+}
+function pickFlower(g){mood.textContent=`${F[g.dataset.i][0]}: ${F[g.dataset.i][1]}`;band=-1;sparkle(g);}
+field.addEventListener('click',e=>{const g=e.target.closest('.gf');if(g)pickFlower(g);});
+field.addEventListener('keydown',e=>{const g=e.target.closest('.gf');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickFlower(g);}});
+function openGolden(){golden.classList.add('open');sun.value=0;light(true);golden.scrollIntoView({behavior:'instant'});}
+goldenCard.addEventListener('click',openGolden);
+goldenCard.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGolden();}});
+$('closeGolden').addEventListener('click',()=>{golden.classList.remove('open');goldenCard.scrollIntoView();});
+light(true);
+// "More than flowers": a bouquet that draws and blooms when it scrolls into view (tap to replay)
+const storyBox=document.getElementById('storyBox'),storyArt=document.getElementById('storyArt');
+const sSpots=[[210,115,0],[130,160,11],[290,160,1],[85,230,3],[335,230,8],[172,215,0],[250,215,10]];
+storyArt.innerHTML=`<g fill="none" stroke="#8fb07f" stroke-width="5" stroke-linecap="round">${sSpots.map(([x,y],k)=>`<path class="stemS" pathLength="1" style="--d:${k*.18}s" d="M210 330Q${(x+210)/2} ${y+70} ${x} ${y}"/>`).join('')}</g>`+
+sSpots.map(([x,y,f],k)=>{const [,,c1,c2,n,w,l,mid]=F[f];return `<g transform="translate(${x} ${y}) scale(.62)"><g class="bloomS" style="--d:${.9+k*.18}s">${ring(n,w,l,c1,k*9,1)+ring(n,w,l,c2,180/n+k*9,.66)}<circle r="14" fill="${mid}"/></g></g>`}).join('')+
+'<path d="M95 255Q210 325 325 255L250 405Q210 418 170 405Z" fill="#f2c4c4"/><path d="M160 350Q210 378 260 350" stroke="#68172f" stroke-width="10" fill="none"/>';
+const replayStory=()=>{storyBox.classList.remove('in');void storyBox.offsetWidth;storyBox.classList.add('in');};
+if('IntersectionObserver' in window){
+  new IntersectionObserver((en,ob)=>{if(en[0].isIntersecting){storyBox.classList.add('in');ob.disconnect();}},{threshold:.35}).observe(storyBox);
+}else storyBox.classList.add('in');
+storyBox.addEventListener('click',replayStory);
+storyBox.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();replayStory();}});
+
+// Send someone flowers: build a small card and share it as a message
+const sendDlg=document.getElementById('sendDlg'),sdTo=document.getElementById('sdTo'),sdFrom=document.getElementById('sdFrom'),sdMsg=document.getElementById('sdMsg');
+const sdIdx=[0,1,2,3,8,11,5,7];let sdPick=0;
+const sdLines=['Thinking of you today.','Just because you deserve something beautiful.','Happy birthday! Hope your day blooms.','Thank you for being you.'];
+document.getElementById('sdPicks').innerHTML=sdIdx.map((f,i)=>{const [name,,c1,c2,n,w,l,mid]=F[f];return `<button type="button" data-i="${i}" aria-pressed="${i===0}"><svg viewBox="-80 -80 160 160" aria-hidden="true">${ring(n,w,l,c1,0,1)+ring(n,w,l,c2,180/n,.66)}<circle r="14" fill="${mid}"/></svg>${name}</button>`}).join('');
+document.getElementById('sdChips').innerHTML=sdLines.map(t=>`<button type="button">${t}</button>`).join('');
+const sdSpots=[[150,60],[95,100],[205,100],[60,150],[240,150]];
+function sdRender(){
+  const [name,,c1,c2,n,w,l,mid]=F[sdIdx[sdPick]];
+  document.getElementById('sdArt').innerHTML=`<g stroke="#7d9a72" stroke-width="4" fill="none">${sdSpots.map(([x,y])=>`<path d="M150 190Q${(x+150)/2} ${y+50} ${x} ${y}"/>`).join('')}</g>`+
+  sdSpots.map(([x,y],k)=>`<g transform="translate(${x} ${y}) scale(.46)"><g class="bloom" style="--d:${k*.12}s">${ring(n,w,l,c1,k*10,1)+ring(n,w,l,c2,180/n+k*10,.66)}<circle r="14" fill="${mid}"/></g></g>`).join('')+
+  '<path d="M60 150Q150 205 240 150L190 240Q150 250 110 240Z" fill="#f2c4c4"/><path d="M112 205Q150 222 188 205" stroke="#b96b78" stroke-width="7" fill="none"/>';
+  sdMsgOut();
+}
+function sdMsgOut(){
+  const to=sdTo.value.trim(),from=sdFrom.value.trim(),msg=sdMsg.value.trim()||sdLines[0],name=F[sdIdx[sdPick]][0];
+  document.getElementById('sdOutTo').textContent=to?'For '+to:'For someone special';
+  document.getElementById('sdOutMsg').textContent=msg;
+  document.getElementById('sdOutFrom').textContent=from?'From '+from:'';
+  const text=`${to?'For '+to+': ':''}${msg}${from?' \u2014 '+from:''} (${name} \ud83c\udf38)`;
+  const email=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)?to:'';
+  const phone=/^\+?[\d\s-]{10,}$/.test(to)?to.replace(/\D/g,''):'';
+  document.getElementById('sdWa').href='https://wa.me/'+phone+'?text='+encodeURIComponent(text);
+  document.getElementById('sdMail').href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(email)+'&su='+encodeURIComponent('Flowers for you \ud83c\udf38')+'&body='+encodeURIComponent(text);
+  sendDlg.dataset.text=text;
+}
+document.getElementById('sdPicks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sdPick=+b.dataset.i;[...b.parentNode.children].forEach(o=>o.setAttribute('aria-pressed',o===b));sdRender();});
+document.getElementById('sdChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sdMsg.value=b.textContent;sdMsgOut();}});
+[sdTo,sdFrom,sdMsg].forEach(el=>el.addEventListener('input',sdMsgOut));
+// draw the card (flowers + words) as a PNG, then share it, or download it where sharing files isn't supported
+async function sdPicture(){
+  const svg=document.getElementById('sdArt').cloneNode(true);
+  svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.setAttribute('width',600);svg.setAttribute('height',500);
+  const img=new Image();
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));
+  await img.decode();
+  const c=document.createElement('canvas');c.width=800;c.height=1000;
+  const x=c.getContext('2d');
+  x.fillStyle='#fffaf6';x.fillRect(0,0,800,1000);
+  x.drawImage(img,100,40,600,500);
+  x.textAlign='center';
+  let y=620;
+  const write=(t,font,color,size)=>{
+    if(!t)return;
+    x.font=font;x.fillStyle=color;
+    let line='';
+    const put=()=>{x.fillText(line,400,y);y+=size*1.4;line='';};
+    for(const word of t.split(' ')){
+      if(line&&x.measureText(line+' '+word).width>700)put();
+      line+=line?' '+word:word;
+      while(x.measureText(line).width>700){
+        let n=line.length;while(x.measureText(line.slice(0,n)).width>700)n--;
+        const rest=line.slice(n);line=line.slice(0,n);put();line=rest;
+      }
+    }
+    put();y+=16;
+  };
+  const text=id=>document.getElementById(id).textContent;
+  write(text('sdOutTo'),"600 40px 'Playfair Display',serif",'#65142d',40);
+  write(text('sdOutMsg'),"italic 36px 'Playfair Display',serif",'#b83255',36);
+  write(text('sdOutFrom'),"26px 'DM Sans',sans-serif",'#a35c6a',26);
+  return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(),'image/png'));
+}
+document.getElementById('sdPic').addEventListener('click',async()=>{
+  const file=new File([await sdPicture()],'flowers-for-you.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],title:'Flowers for you'});return;}catch(e){if(e.name==='AbortError')return;}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+// paste your Google Apps Script web app URL (ends in /exec) between the quotes
+const MAIL_URL='';
+document.getElementById('sdDirect').addEventListener('click',async e=>{
+  const b=e.currentTarget,to=sdTo.value.trim();
+  const say=t=>{b.textContent=t;setTimeout(()=>{b.textContent='Email the card now';b.disabled=false;},3000);};
+  b.disabled=true;
+  if(!MAIL_URL)return say('Email is not set up yet');
+  if(!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(to))return say('Enter their email in To');
+  b.textContent='Sending…';
+  try{
+    const blob=await sdPicture();
+    const image=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(blob);});
+    const res=await fetch(MAIL_URL,{method:'POST',body:JSON.stringify({to,image})});
+    say((await res.json()).ok?'Card sent ✓':'Could not send');
+  }catch(_){say('Could not confirm. Check Sent mail');}
+});
+document.getElementById('sdCopy').addEventListener('click',async e=>{
+  const b=e.currentTarget;
+  try{await navigator.clipboard.writeText(sendDlg.dataset.text);b.textContent='Copied \u2713';}catch(_){b.textContent='Press Ctrl+C to copy';sdMsg.select();}
+  setTimeout(()=>b.textContent='Copy message',1800);
+});
+document.getElementById('sendBtn').addEventListener('click',()=>{if(!sdMsg.value)sdMsg.value=sdLines[0];sdRender();sendDlg.showModal();});
+document.getElementById('sdClose').addEventListener('click',()=>sendDlg.close());
+sendDlg.addEventListener('click',e=>{if(e.target===sendDlg)sendDlg.close();});
+</script>
+</body></html>
